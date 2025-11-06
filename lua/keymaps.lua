@@ -45,4 +45,33 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+vim.api.nvim_create_autocmd('TermOpen', {
+  desc = 'Open new instance of terminal',
+  group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
+  callback = function()
+    vim.opt.number = false
+    vim.opt.relativenumber = false
+  end,
+})
+
+local job_id = 0
+vim.keymap.set('n', '<leader>st', function()
+  vim.cmd.vnew()
+  vim.cmd.term()
+  vim.cmd.wincmd 'J'
+  vim.api.nvim_win_set_height(0, 20)
+  job_id = vim.bo.channel
+end)
+
+-- vim.keymap.set('n', '<leader>tt', function()
+--   vim.fn.chansend(job_id, { 'ls -all\r\n' })
+-- end)
+
+vim.keymap.set('n', '<leader>pv', '<cmd>Oil<CR>')
+vim.keymap.set('n', '<C-d>', '<C-d>zz')
+vim.keymap.set('n', '<C-u>', '<C-u>zz')
 -- vim: ts=2 sts=2 sw=2 et
+--
+vim.keymap.set('n', '<leader><leader>x', '<cmd> source %<CR>')
+vim.keymap.set('n', '<leader>x', ':.lua<CR>')
+vim.keymap.set('v', '<leader>x', ':lua<CR>')
